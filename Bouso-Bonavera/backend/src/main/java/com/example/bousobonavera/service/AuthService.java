@@ -1,0 +1,3 @@
+package com.example.bousobonavera.service;
+import com.example.bousobonavera.security.*;import io.jsonwebtoken.Claims;import org.springframework.stereotype.Service;
+@Service public class AuthService{private final JwtUtil jwt; public AuthService(JwtUtil jwt){this.jwt=jwt;} public AuthUser requireUser(String h){if(h==null||!h.startsWith("Bearer "))throw new RuntimeException("Token faltante"); Claims c=jwt.verify(h.substring(7)); return new AuthUser(Long.parseLong(c.getSubject()),(String)c.get("email"),(String)c.get("username"),(String)c.get("role"));} public void requireAdmin(AuthUser u){if(!"ADMIN".equals(u.role()))throw new RuntimeException("Acceso denegado: solo admin");}}

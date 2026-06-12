@@ -1,0 +1,2 @@
+package com.example.bousobonavera.service;import org.springframework.stereotype.Service;import java.util.*;import java.util.concurrent.*;
+@Service public class RateLimiterService{private final Map<String,Deque<Long>> hits=new ConcurrentHashMap<>(); public boolean allow(String key,int max,long windowMs){long now=System.currentTimeMillis();Deque<Long> q=hits.computeIfAbsent(key,k->new ConcurrentLinkedDeque<>());while(!q.isEmpty()&&now-q.peekFirst()>windowMs)q.pollFirst();if(q.size()>=max)return false;q.addLast(now);return true;}}

@@ -1,0 +1,29 @@
+CREATE DATABASE IF NOT EXISTS billetera_segura CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE billetera_segura;
+DROP TABLE IF EXISTS transferencias;
+DROP TABLE IF EXISTS usuarios;
+CREATE TABLE usuarios (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('USER','ADMIN') NOT NULL DEFAULT 'USER',
+  saldo DECIMAL(12,2) NOT NULL DEFAULT 1000.00,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CHECK (saldo >= 0)
+) ENGINE=InnoDB;
+CREATE TABLE transferencias (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  emisor_id BIGINT NOT NULL,
+  receptor_id BIGINT NOT NULL,
+  monto DECIMAL(12,2) NOT NULL,
+  tipo ENUM('TRANSFER','TOPUP') NOT NULL DEFAULT 'TRANSFER',
+  fecha TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (emisor_id) REFERENCES usuarios(id),
+  FOREIGN KEY (receptor_id) REFERENCES usuarios(id),
+  CHECK (monto > 0)
+) ENGINE=InnoDB;
+DELIMITER //
+CREATE TRIGGER transferencias_no_update BEFORE UPDATE ON transferencias FOR EACH ROW BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Historial inmutable: no se puede modificar'; END//
+CREATE TRIGGER transferencias_no_delete BEFORE DELETE ON transferencias FOR EACH ROW BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Historial inmutable: no se puede borrar'; END//
+DELIMITER ;

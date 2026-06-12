@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billetera Virtual - Panel Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar admin-navbar">
+        <div class="nav-brand">Panel de Control General (ADMIN)</div>
+        <div class="nav-user">
+            <span id="welcomeAdmin">Admin</span>
+            <button id="logoutAdminBtn" class="btn-logout">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="action-card admin-card">
+            <h3>Emitir Crédito / Cargar Saldo Directo</h3>
+            <form id="topupForm">
+                <div class="input-group">
+                    <label for="topupEmail">Email del Usuario Destino</label>
+                    <input type="email" id="topupEmail" required placeholder="usuario@correo.com">
+                </div>
+                <div class="input-group">
+                    <label for="topupMonto">Monto a Inyectar ($)</label>
+                    <input type="number" id="topupMonto" step="0.01" min="0.01" required placeholder="0.00">
+                </div>
+                <button type="submit" class="btn btn-admin">Acreditar Fondos del Sistema</button>
+            </form>
+        </div>
+
+        <div class="grid-sections">
+            <div class="history-card">
+                <h3>Usuarios en el Sistema</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Saldo Actual</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="history-card">
+                <h3>Auditoría de Todas las Transferencias</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Emisor</th>
+                                <th>Receptor</th>
+                                <th>Monto</th>
+                                <th>Fecha y Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminGlobalHistoryTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

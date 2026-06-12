@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billetera Virtual - Mi Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Billetera Virtual</div>
+        <div class="nav-user">
+            <span id="welcomeUser">Bienvenido</span>
+            <button id="logoutBtn" class="btn-logout">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="balance-card">
+            <h3>Tu Saldo Disponible</h3>
+            <p class="balance-amount">$<span id="balanceValue">0.00</span></p>
+        </div>
+
+        <div class="grid-sections">
+            <div class="action-card">
+                <h3>Enviar Dinero</h3>
+                <form id="transferForm">
+                    <div class="input-group">
+                        <label for="receptorId">Destinatario (Email o Username)</label>
+                        <input type="text" id="receptorId" required placeholder="destino@correo.com o username">
+                    </div>
+                    <div class="input-group">
+                        <label for="transferMonto">Monto a enviar ($)</label>
+                        <input type="number" id="transferMonto" step="0.01" min="0.01" required placeholder="0.00">
+                    </div>
+                    <button type="submit" class="btn">Confirmar Transferencia</button>
+                </form>
+            </div>
+
+            <div class="history-card">
+                <h3>Historial de Transferencias</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Origen</th>
+                                <th>Destino</th>
+                                <th>Monto</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>
